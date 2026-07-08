@@ -195,6 +195,72 @@ app.listen(3000, () => {
 //     }
 // });
 
+// app.post('/api/servicos', async (req, res) => {
+//     try {
+//         const {nome, preco} = req.body;
+
+//         if (!nome || !preco){
+//             return res.status(400).json({
+//                 mensagem: "Nome e preço são obrigatórios"
+//             });
+//         }
+
+//         const [resultado] = await conexao.query(
+//             'INSERT INTO servicos (nome, preco) VALUES (?, ?)',
+//             [nome, preco]
+//         );
+
+//         res.status(201).json({
+//             mensagem: "Serviço cadastrado com sucesso",
+//             id: resultado.insertId
+//         });
+//     }
+//     catch (erro) {
+//         console.error(erro);
+        
+//         res.status(500).json({
+//             mensagem: "Erro ao cadastrar serviço"
+//         });
+//     }
+// });
+
+// app.put('/api/servicos/:id', async (req, res) => {
+//     try {
+//         const {id} = req.params;
+//         const {nome, preco} = req.body;
+
+//         if (!nome || !preco){
+//             return res.status(400).json({
+//                 mensagem: "Nome e preço são obrigatórios"
+//             });
+//         }
+
+//         const [resultado] = await conexao.query(
+//             'UPDATE servicos SET nome = ?, preco = ? WHERE id = ?',
+//             [nome, preco, id]
+//         );
+        
+//         if (resultado.affectedRows === 0) {
+//             return res.status(404).json({
+//                 mensagem: "Serviço não encontrado"
+//             });
+//         }
+
+//         res.json({
+//             mensagem: "Serviço atualizado com sucesso"
+//         });
+//     }
+
+//     catch (erro) {
+//         console.error(erro);
+
+//         res.status(500).json({
+//             mensagem: "Erro ao atualizar serviço"
+//         });
+
+//     }
+// });
+
 // app.delete('/api/servicos/:id', async (req, res) => {
 //     try {
 //         const {id} = req.params;

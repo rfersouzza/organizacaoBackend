@@ -2,16 +2,16 @@
 
  const router = express.Router();
 
- const usuarioController = require('../controllers/usuariosController');
+ const usuariosController = require('../controllers/usuariosController');
 
- router.get('/', usuarioController.listarUsuarios);
+ router.get('/', usuariosController.listarUsuarios);
 
- router.get('/:id', usuarioController.buscarUsuarioPorId);
+ router.get('/:id', usuariosController.buscarUsuarioPorId);
 
- router.post('/', usuarioController.cadastrarUsuario);
+ router.post('/', usuariosController.cadastrarUsuario);
 
- router.put('/:id', usuarioController.atualizarUsuario);
+ router.put('/:id', usuariosController.atualizarUsuario);
 
- router.delete('/:id', usuarioController.removerUsuario);
+ router.delete('/:id', usuariosController.removerUsuario);
 
  module.exports = router;
